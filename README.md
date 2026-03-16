@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TensorWave Stock Dashboard
 
-## Getting Started
+A stock dashboard web application built with **Next.js, React, and TypeScript** that allows users to browse stock tickers and view detailed company information with historical price data.
 
-First, run the development server:
+---
 
-```bash
+## Features
+
+- Browse major stock tickers
+- View company information and market data
+- Historical stock price charts
+- Company logo integration
+- Search functionality
+- Loading animations while data loads
+- Mobile-friendly responsive design
+
+---
+
+## Technologies Used
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Alpha Vantage API
+- Charting library for historical price visualization
+
+---
+
+## Project Structure
+
+app/  
+&nbsp;&nbsp;&nbsp;&nbsp;page.tsx – Main dashboard page  
+&nbsp;&nbsp;&nbsp;&nbsp;stocks/[symbol]/page.tsx – Dynamic stock details page  
+
+components/  
+&nbsp;&nbsp;&nbsp;&nbsp;StockSearch.tsx – Stock search component  
+&nbsp;&nbsp;&nbsp;&nbsp;StockChart.tsx – Historical price chart  
+&nbsp;&nbsp;&nbsp;&nbsp;LoadingSpinner.tsx – Loading animation  
+&nbsp;&nbsp;&nbsp;&nbsp;mockStockData.ts – Fallback stock data when API limits are reached  
+
+public/  
+&nbsp;&nbsp;&nbsp;&nbsp;logos/ – Company logo images  
+
+---
+
+## Running the Project
+
+Install dependencies:
+npm install
+
+Run the development server:
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open:
+http://localhost:3000 (or whichever port it opens on)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Building the Project
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To create a prodcution build:
+npm run build
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The Alpha Vantage free API has strict rate limits:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- 1 request per second  
+- 25 requests per day  
 
-## Deploy on Vercel
+Because of this, the project includes **mock fallback data** when the API limit is reached.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Author
+
+Joshua Martinez  
+UNLV Computer Engineering
